@@ -21,7 +21,7 @@
 | :--- | :--- | :--- | :--- |
 | `GET` | `/games/{number}/state` | 盤面情報の取得 | ユニット配置、補給都市、残り時間 |
 | `POST` | `/games/{number}/orders` | 命令の提出・更新 | 行軍、支援、輸送、撤退、構築命令 |
-| `GET` | `/games/{number}/orders/me` | 自身の提出済み命令確認 | 自分が今期出している命令の再認 |
+| `GET` | `/games/{number}/orders` | 自身の提出済み命令確認 | 自分が今期出している命令の再認 |
 | `GET` | `/games/{number}/history` | 行軍履歴・解決結果の取得 | 過去ターンの全勢力の動きと判定結果 |
 
 ---
