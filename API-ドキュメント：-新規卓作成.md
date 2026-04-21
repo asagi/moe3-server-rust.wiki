@@ -6,7 +6,7 @@
 
 **HTTP**:
 - メソッド: `POST`
-- パス: `{base_path}/games`
+- パス: `/games`
 - コンテンツ型: `application/json`
 
 **ヘッダ**:
