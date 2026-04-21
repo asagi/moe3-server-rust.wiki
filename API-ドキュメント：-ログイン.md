@@ -8,7 +8,7 @@
 HTTP:
 
 - メソッド: `POST`
-- パス: `{base_path}/auth/login`
+- パス: `/auth/login`
 - コンテンツ型: `application/json`
 
 ヘッダ:
