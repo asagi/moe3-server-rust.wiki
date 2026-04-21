@@ -1,6 +1,5 @@
 # POST /auth/login
 
-Permalink: POST /auth/login
 概要:
 
 - Discord アクセストークンを受け取り、ユーザーをログインさせる API。
