@@ -1,7 +1,7 @@
 ## 認証・ユーザー管理
 | メソッド | パス | 概要 | 備考 |
 | :--- | :--- | :--- | :--- |
-| `POST` | [`/auth/login`]() | ログイン（自動ユーザー生成） | Discord 情報で Upsert し不透明トークンを発行 |
+| `POST` | [`/auth/login`](https://github.com/asagi/moe3-server-rust/wiki/API-%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%EF%BC%9A-%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3) | ログイン（自動ユーザー生成） | Discord 情報で Upsert し不透明トークンを発行 |
 | `PUT` | `/auth/token` | トークンリセット | 既存のトークンを無効化し、新たに払い出す |
 | `GET` | `/users/me` | 自身のユーザー情報取得 | 表示名、参加卓一覧など |
 
