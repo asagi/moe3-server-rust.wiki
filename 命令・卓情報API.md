@@ -10,25 +10,25 @@
 | :--- | :--- | :--- | :--- |
 | `GET` | `/games` | ゲーム一覧取得 | 募集中・進行中などの一覧 |
 | `POST` | [`/games`](https://github.com/asagi/moe3-server-rust/wiki/API-%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%EF%BC%9A-%E6%96%B0%E5%8D%93%E4%BD%9C%E6%88%90-API) | 新規卓作成 | ルール設定や開始時間の定義 |
-| `GET` | `/games/{number}` | 卓情報取得 | 参加者、現フェイズ、設定など |
-| `GET` | `/games/{number}/logs/{turn}` | 外交履歴取得 |  |
-| `GET` | `/games/{number}/result/{turn}` | 命令解決履歴取得 |  |
-| `POST` | `/games/{number}/join` | ゲームへの参加 | |
-| `POST` | `/games/{number}/leave` | 参加のキャンセル | ゲーム開始前のみ有効（卓主は不可） |
+| `GET` | `/games/{id}` | 卓情報取得 | 参加者、現フェイズ、設定など |
+| `GET` | `/games/{id}/logs/{turn}` | 外交履歴取得 |  |
+| `GET` | `/games/{id}/result/{turn}` | 命令解決履歴取得 |  |
+| `POST` | `/games/{id}/join` | ゲームへの参加 | |
+| `POST` | `/games/{id}/leave` | 参加のキャンセル | ゲーム開始前のみ有効（卓主は不可） |
 
 ## ゲーム進行・命令
 | メソッド | パス | 概要 | 備考 |
 | :--- | :--- | :--- | :--- |
-| `GET` | `/games/{number}/state` | 盤面情報の取得 | ユニット配置、補給都市、残り時間 |
-| `POST` | `/games/{number}/orders` | 命令の提出・更新 | 行軍、支援、輸送、撤退、構築命令 |
-| `GET` | `/games/{number}/orders` | 自身の提出済み命令確認 | 自分が今期出している命令の再認 |
-| `GET` | `/games/{number}/history` | 行軍履歴・解決結果の取得 | 過去ターンの全勢力の動きと判定結果 |
+| `GET` | `/games/{id}/state` | 盤面情報の取得 | ユニット配置、補給都市、残り時間 |
+| `POST` | `/games/{id}/orders` | 命令の提出・更新 | 行軍、支援、輸送、撤退、構築命令 |
+| `GET` | `/games/{id}/orders` | 自身の提出済み命令確認 | 自分が今期出している命令の再認 |
+| `GET` | `/games/{id}/history` | 行軍履歴・解決結果の取得 | 過去ターンの全勢力の動きと判定結果 |
 
 ## 卓主権限
 | メソッド | パス | 概要 | 備考 |
 | :--- | :--- | :--- | :--- |
-| `PUT` | `/games/{number}/units` | ユニットの登録、変更、削除 | メインフェイズのみ |
-| `PUT` | `/games/{number}/territories` | 占領情報の登録、変更、削除 | メインフェイズのみ |
+| `PUT` | `/games/{id}/units` | ユニットの登録、変更、削除 | メインフェイズのみ |
+| `PUT` | `/games/{id}/territories` | 占領情報の登録、変更、削除 | メインフェイズのみ |
 
 ---
 
