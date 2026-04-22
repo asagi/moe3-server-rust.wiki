@@ -30,7 +30,7 @@
     | 1 | `DurationType::Short` | 短期 |
     | 2 | `DurationType::Normal` | 通常 |
 
-  - `start_date` (string, 必須) — 日付文字列 `"YYYY-MM-DD"`。
+  - `start_date` (string, 必須) — 日付文字列 `"YYYY-MM-DD"` で開始日（JST）を指定。
   - `first_period_hour` (integer, 必須) —  0〜23 の整数で開始時刻（JST）を指定。
   - `requested_power` (string | null, 任意) — 小文字 1 文字コードで勢力を指定。
     - 備考: 小文字の1文字コードを送信してください（例: `"f"`）。
