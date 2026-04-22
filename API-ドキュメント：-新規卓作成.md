@@ -33,18 +33,18 @@
   - `start_date` (string, 必須) — 日付文字列 `"YYYY-MM-DD"`。
   - `first_period_hour` (integer, 必須) — 0〜23 の整数。
   - `requested_power` (string | null, 任意) — 小文字 1 文字コードで勢力を指定。
-- 備考: 小文字の1文字コードを送信してください（例: `"f"`）。
+    - 備考: 小文字の1文字コードを送信してください（例: `"f"`）。
 
-  | 国コード | ドメイン値 (`Power`) | 説明 |
-  |:---:|:---|:---|
-  | `"a"` | `Power::Austria` | オーストリア |
-  | `"e"` | `Power::England` | イングランド |
-  | `"f"` | `Power::France` | フランス |
-  | `"g"` | `Power::Germany` | ドイツ |
-  | `"i"` | `Power::Italy` | イタリア |
-  | `"r"` | `Power::Russia` | ロシア |
-  | `"t"` | `Power::Turkey` | トルコ |
-  | `null` / 未指定 | `None` | 希望なし |
+      | 国コード | ドメイン値 (`Power`) | 説明 |
+      |:---:|:---|:---|
+      | `"a"` | `Power::Austria` | オーストリア |
+      | `"e"` | `Power::England` | イングランド |
+      | `"f"` | `Power::France` | フランス |
+      | `"g"` | `Power::Germany` | ドイツ |
+      | `"i"` | `Power::Italy` | イタリア |
+      | `"r"` | `Power::Russia` | ロシア |
+      | `"t"` | `Power::Turkey` | トルコ |
+      | `null` / 未指定 | `None` | 希望なし |
 
 - 例（最小）:
 ```json
