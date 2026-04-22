@@ -31,7 +31,7 @@
     | 2 | `DurationType::Normal` | 通常 |
 
   - `start_date` (string, 必須) — 日付文字列 `"YYYY-MM-DD"`。
-  - `first_period_hour` (integer, 必須) — 0〜23 の整数。
+  - `first_period_hour` (integer, 必須) —  0〜23 の整数で開始時刻（JST）を指定。
   - `requested_power` (string | null, 任意) — 小文字 1 文字コードで勢力を指定。
     - 備考: 小文字の1文字コードを送信してください（例: `"f"`）。
 
@@ -50,7 +50,6 @@
 ```json
 {
   "face_type": 1,
-  "progress_mode": 1,
   "duration_type": 1,
   "start_date": "2026-04-19",
   "first_period_hour": 12,
@@ -61,7 +60,6 @@
 ```json
 {
   "face_type": 1,
-  "progress_mode": 1,
   "duration_type": 1,
   "start_date": "2026-04-19",
   "first_period_hour": 12,
@@ -103,6 +101,7 @@
 **バリデーション詳細**:
 - `start_date` は `YYYY-MM-DD` フォーマットに従うこと。パース不可の場合は 400。
 - `first_period_hour` は 0〜23 の整数であること。
+- `start_date` と `first_period_hour` から生成される開始日時（JST）が、現在時刻よりも 30 分後以降であること。
 - `requested_power` が指定された場合、許容値は小文字の1文字コード（`a|e|f|g|i|r|t`）。その他は 400（`InvalidRequestedPower`）。
 - `Authorization` ヘッダは必須。`Bearer ` プレフィックスがない、またはトークンが空なら 400。
 
