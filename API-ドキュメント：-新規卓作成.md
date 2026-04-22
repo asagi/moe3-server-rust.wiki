@@ -30,12 +30,12 @@
 ### 値定義
 
 #### `face_type`
-- `1` = `FaceType::Girls`
-- `2` = `FaceType::Flags`
+- `1` = `FaceType::Girls`（娘）
+- `2` = `FaceType::Flags`（旗）
 
 #### `duration_type`
-- `1` = `DurationType::Short`
-- `2` = `DurationType::Normal`
+- `1` = `DurationType::Short`（短期）
+- `2` = `DurationType::Normal`（通常）
 
 #### `start_date`
 - 形式: `YYYY-MM-DD`
