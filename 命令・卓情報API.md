@@ -29,7 +29,7 @@
 | :--- | :--- | :--- | :--- |
 | `PUT` | `/admin/games/{id}/units` | ユニットの登録、変更、削除 | メインフェイズのみ |
 | `PUT` | `/admin/games/{id}/territories` | 占領情報の登録、変更、削除 | メインフェイズのみ |
-| `PUT` | `/admin/games/{id}/mode` | 進行モードを定時更新から合意進行に切り替える | メインフェイズのみ |
+| `PUT` | `/admin/games/{id}/progress-mode` | 進行モードを定時更新から合意進行に切り替える | メインフェイズのみ |
 | `PUT` | `/admin/games/{id}/next-update` | 次回更新時刻を変更する | メインフェイズのみ |
 
 ---
