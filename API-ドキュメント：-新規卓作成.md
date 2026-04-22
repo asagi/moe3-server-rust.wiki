@@ -48,8 +48,8 @@
 #### `requested_power`
 - 未指定または `null` は希望なし
 - 受理値:
-  - 1文字コード: `a | e | f | g | i | r | t`
-  - 国名文字列: `Austria | England | France | Germany | Italy | Russia | Turkey`
+  - 1文字コード: `"a" | "e" | "f" | "g" | "i" | "r" | "t"`
+  - 国名文字列: `"Austria" | "England" | "France" | "Germany" | "Italy" | "Russia" | "Turkey"`
 - 上記以外は `invalid_request`
 
 ## リクエスト例
@@ -99,13 +99,13 @@
 ```
 
 注意:
-- `requested_power` はレスポンスで国名文字列を返す（例: `France`）
+- `requested_power` はレスポンスで国名文字列を返す（例: `"France"`）
 - 希望なしは `null`
 
 ## エラー形式（共通）
 ```json
 {
-  "code": "invalid_request | unauthorized | repository_error | internal_error",
+  "code": "invalid_request" | "unauthorized" | "repository_error" | "internal_error",
   "message": "人間向け説明"
 }
 ```
