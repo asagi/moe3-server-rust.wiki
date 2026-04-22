@@ -1,53 +1,55 @@
-**POST /games** 
-===============================
+# POST /games
 
-**概要**:  
-- 新しいゲームを作成する API。リクエスト送信者は卓主権限を持つプレイヤーとなる。
+## 概要
+- 新しいゲームを作成する API。
+- リクエスト送信者は卓主権限を持つプレイヤーとなる。
 
-**HTTP**:
-- メソッド: `POST`
-- パス: `/games`
-- コンテンツ型: `application/json`
+## HTTP
+- メソッド: POST
+- パス: /games
+- Content-Type: application/json
 
-**ヘッダ**:
-- **`Authorization`**: 必須。値は `Bearer <access_token>` の形式（先頭/末尾は自動トリムされる）。
-- **`Content-Type`**: `application/json`
+## ヘッダ
+- Authorization: 必須。Bearer アクセストークン形式
+- Content-Type: application/json
 
-**リクエストボディ（JSON スキーマ）**:
-- 型: object
-- プロパティ:
-  - `face_type` (integer, 必須) — 勢力画像の種類（列挙値）。
+## リクエストボディ
 
-    | タイプ | ドメイン値 | 説明 |
-    |:---:|:---|:---|
-    | 1 | `FaceType::Girls` | 娘 |
-    | 2 | `FaceType::Flags` | 旗 |
+### 型
+- object
 
-  - `duration_type` (integer, 必須) — 期間タイプ（列挙値）。
+### 必須
+- face_type: integer
+- duration_type: integer
+- start_date: string
+- first_period_hour: integer
 
-    | タイプ | ドメイン値 | 説明 |
-    |:---:|:---|:---|
-    | 1 | `DurationType::Short` | 短期 |
-    | 2 | `DurationType::Normal` | 通常 |
+### 任意
+- requested_power: string | null
 
-  - `start_date` (string, 必須) — 日付文字列 `"YYYY-MM-DD"` で開始日（JST）を指定。
-  - `first_period_hour` (integer, 必須) —  0〜23 の整数で開始時刻（JST）を指定。
-  - `requested_power` (string | null, 任意) — 小文字 1 文字コードで勢力を指定。
-    - 備考: 小文字の1文字コードを送信してください（例: `"f"`）。
+### 各項目
+- face_type
+  - 1: FaceType::Girls
+  - 2: FaceType::Flags
+- duration_type
+  - 1: DurationType::Short
+  - 2: DurationType::Normal
+- start_date
+  - 形式: YYYY-MM-DD
+  - 意味: 開始日（JST）
+- first_period_hour
+  - 範囲: 0 から 23
+  - 意味: 開始時刻（JST）
+- requested_power
+  - 任意。未指定または null は希望なし
+  - 受理値:
+    - 1文字コード: a, e, f, g, i, r, t
+    - 国名文字列: Austria, England, France, Germany, Italy, Russia, Turkey
+  - 上記以外は invalid_request
 
-      | 国コード | ドメイン値 (`Power`) | 説明 |
-      |:---:|:---|:---|
-      | `"a"` | `Power::Austria` | オーストリア |
-      | `"e"` | `Power::England` | イングランド |
-      | `"f"` | `Power::France` | フランス |
-      | `"g"` | `Power::Germany` | ドイツ |
-      | `"i"` | `Power::Italy` | イタリア |
-      | `"r"` | `Power::Russia` | ロシア |
-      | `"t"` | `Power::Turkey` | トルコ |
-      | `null` / 未指定 | `None` | 希望なし |
+## リクエスト例
 
-- 例（最小）:
-```json
+### 最小
 {
   "face_type": 1,
   "duration_type": 1,
@@ -55,9 +57,8 @@
   "first_period_hour": 12,
   "requested_power": null
 }
-```
-- 例（requested_power 指定）:
-```json
+
+### requested_power 指定（1文字コード）
 {
   "face_type": 1,
   "duration_type": 1,
@@ -65,66 +66,71 @@
   "first_period_hour": 12,
   "requested_power": "f"
 }
-```
 
-**成功レスポンス**:
-- ステータス: `201 Created`（実装に合わせて `200 OK` でも可）
-- ボディ (application/json):
-```json
+### requested_power 指定（国名文字列）
 {
-  "game_uuid": "〈作成されたゲームの UUID〉",
-  "owner_user_uuid": "〈オーナーのユーザー UUID〉",
-  "requested_power": "f"
+  "face_type": 1,
+  "duration_type": 1,
+  "start_date": "2026-04-19",
+  "first_period_hour": 12,
+  "requested_power": "France"
 }
-```
 
-**エラーと API エラー形式**:
-- すべてエラーは `application/json` で次の形式を返す:
-```json
+## 成功レスポンス
+- ステータス: 201 Created
+
+### ボディ
+{
+  "game_uuid": "作成されたゲームの UUID",
+  "owner_user_uuid": "オーナーのユーザー UUID",
+  "requested_power": "France"
+}
+
+### 注意
+- requested_power はレスポンスで国名文字列を返す（例: France）。
+- 希望なしの場合は null。
+
+## エラー形式
+
+### 共通
 {
   "code": "invalid_request | unauthorized | repository_error | internal_error",
-  "message": "人間向けの説明メッセージ"
+  "message": "人間向け説明"
 }
-```
-- 代表的なケース:
-  - 401 Unauthorized
-    - 条件: `Authorization` ヘッダが欠落 / トークンが無効 / ユーザーが見つからない
-    - `code`: `unauthorized`
-  - 400 Bad Request (invalid request)
-    - 条件: `start_date` フォーマット不正、`first_period_hour` 範囲外、`requested_power` が許容値でない等
-    - `code`: `invalid_request`
-    - `message` は具体的な検証エラーを含む（例: `"requested_power is invalid"`）。
-  - 500 系 (repository_error / internal_error)
-    - データベース障害や予期せぬエラー時
-    - `code`: `repository_error` または `internal_error`
 
-**バリデーション詳細**:
-- `start_date` は `YYYY-MM-DD` フォーマットに従うこと。パース不可の場合は 400。
-- `first_period_hour` は 0〜23 の整数であること。
-- `start_date` と `first_period_hour` から生成される開始日時（JST）が、現在時刻よりも 30 分後以降であること。
-- `requested_power` が指定された場合、許容値は小文字の1文字コード（`a|e|f|g|i|r|t`）。その他は 400（`InvalidRequestedPower`）。
-- `Authorization` ヘッダは必須。`Bearer ` プレフィックスがない、またはトークンが空なら 400。
+### 代表ケース
+- 400 Bad Request
+  - Authorization 欠落
+  - Authorization 形式不正
+  - アクセストークン空
+  - start_date フォーマット不正
+  - first_period_hour 範囲外
+  - requested_power 不正
+  - code: invalid_request
+- 401 Unauthorized
+  - トークン無効
+  - ユーザー未特定
+  - code: unauthorized
+- 500 Internal Server Error
+  - repository_error
+  - internal_error
 
-**例: curl**:
-- 希望なし:
-```bash
+## バリデーション詳細
+- start_date は YYYY-MM-DD 形式
+- first_period_hour は 0 から 23
+- start_date と first_period_hour から生成される開始日時（JST）が、現在時刻よりも 30 分後以降であること
+  - 本項目は issue 管理中のため、記述は現状維持
+
+## curl 例
+
+### 希望なし
 curl -X POST '{base_path}/games' \
   -H 'Authorization: Bearer token-1' \
   -H 'Content-Type: application/json' \
-  -d '{"face_type":1,"progress_mode":1,"duration_type":1,"start_date":"2026-04-19","first_period_hour":12,"requested_power":null}'
-```
-- 希望あり (France):
-```bash
+  -d '{"face_type":1,"duration_type":1,"start_date":"2026-04-19","first_period_hour":12,"requested_power":null}'
+
+### 希望あり
 curl -X POST '{base_path}/games' \
   -H 'Authorization: Bearer token-1' \
   -H 'Content-Type: application/json' \
-  -d '{"face_type":1,"progress_mode":1,"duration_type":1,"start_date":"2026-04-19","first_period_hour":12,"requested_power":"f"}'
-```
-
-**互換性 / 注意点**:
-- `Authorization` はヘッダから取り出し、`Bearer ` プレフィックスを除去してトークンを利用する。
-
-**実装ノート**:
-- サーバ側は `requested_power` を受け取り、`Power` ドメイン列挙にマッピングして `CreateGameCommand.requested_power: Option<Power>` としてサービスへ渡す。
-- エラーコードは API 層で `code`（上記）にマップして返す。
-
+  -d '{"face_type":1,"duration_type":1,"start_date":"2026-04-19","first_period_hour":12,"requested_power":"France"}'
