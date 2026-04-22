@@ -105,7 +105,7 @@
 ## エラー形式（共通）
 ```json
 {
-  "code": "invalid_request | unauthorized" | repository_error | internal_error",
+  "code": "invalid_request | unauthorized | repository_error | internal_error",
   "message": "人間向け説明"
 }
 ```
