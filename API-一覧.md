@@ -9,7 +9,7 @@
 | メソッド | パス | 概要 | 備考 |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/games` | ゲーム一覧取得 | 募集中・進行中などの一覧 |
-| `POST` | [`/games`](https://github.com/asagi/moe3-server-rust/wiki/API-%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%EF%BC%9A-%E6%96%B0%E5%8D%93%E4%BD%9C%E6%88%90-API) | 新規卓作成 | ルール設定や開始時間の定義 |
+| `POST` | [`/games`](https://github.com/asagi/moe3-server-rust/wiki/API-%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%EF%BC%9A-%E6%96%B0%E8%A6%8F%E5%8D%93%E4%BD%9C%E6%88%90) | 新規卓作成 | ルール設定や開始時間の定義 |
 | `GET` | `/games/{id}` | 卓情報取得 | 参加者、現フェイズ、設定など |
 | `GET` | `/games/{id}/logs/{turn}` | 外交履歴取得 |  |
 | `GET` | `/games/{id}/result/{turn}` | 命令解決履歴取得 |  |
