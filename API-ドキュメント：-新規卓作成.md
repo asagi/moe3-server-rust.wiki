@@ -23,13 +23,6 @@
     | 1 | `FaceType::Girls` | 娘 |
     | 2 | `FaceType::Flags` | 旗 |
 
-  - `progress_mode` (integer, 必須) — 進行モード（列挙値）。
-
-    | タイプ | ドメイン値 | 説明 |
-    |:---:|:---|:---|
-    | 1 | `ProgressMode::Scheduled` | 定時進行 |
-    | 2 | `ProgressMode::Consensus` | 合意進行 |
-
   - `duration_type` (integer, 必須) — 期間タイプ（列挙値）。
 
     | タイプ | ドメイン値 | 説明 |
