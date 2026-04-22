@@ -131,7 +131,6 @@
 - `start_date` は `YYYY-MM-DD` 形式
 - `first_period_hour` は `0`〜`23`
 - `start_date + first_period_hour`（JST）が現在時刻より30分後以降であること  
-  - この項目は issue 管理中のため記述維持
 
 ## curl
 
