@@ -1,3 +1,7 @@
+承知いたしました。概要に追記して全文を再出力いたします。
+
+---
+
 # POST /games
 
 ## 概要
@@ -31,15 +35,15 @@
 ### 値定義
 
 #### `face_type`
-- `1` = `FaceType::Girls`（娘）
-- `2` = `FaceType::Flags`（旗）
+- `1` = `FaceType::Girls`
+- `2` = `FaceType::Flags`
 
 #### `duration_type`
-- `1` = `DurationType::Short`（短期）
-- `2` = `DurationType::Normal`（通常）
+- `1` = `DurationType::Short`
+- `2` = `DurationType::Normal`
 
 #### `start_date`
-- 形式: `YYYY-MM-DD`
+- 形式: `"YYYY-MM-DD"`
 - 意味: 開始日（JST）
 
 #### `first_period_hour`
@@ -51,12 +55,7 @@
 - 受理値:
   - 1文字コード: `"a" | "e" | "f" | "g" | "i" | "r" | "t"`
   - 国名文字列: `"Austria" | "England" | "France" | "Germany" | "Italy" | "Russia" | "Turkey"`
-- 上記以外は `invalid_request`
-
-## バリデーション詳細
-- `start_date` は `YYYY-MM-DD` 形式
-- `first_period_hour` は `0`〜`23`
-- `start_date + first_period_hour`（JST）が現在時刻より30分後以降であること  
+- 上記以外は `400 Bad Request`
 
 ## リクエスト例
 
@@ -71,7 +70,7 @@
 }
 ```
 
-### requested_power（1文字コード）
+### requested_power 指定（1文字コード）
 ```json
 {
   "face_type": 1,
@@ -82,7 +81,7 @@
 }
 ```
 
-### requested_power（国名）
+### requested_power 指定（国名文字列）
 ```json
 {
   "face_type": 1,
@@ -111,7 +110,7 @@
 ## エラー形式（共通）
 ```json
 {
-  "code": "invalid_request | unauthorized | repository_error | internal_error",
+  "code": "invalid_request | unauthorized | repository_error",
   "message": "人間向け説明"
 }
 ```
@@ -120,46 +119,49 @@
 
 ### `400 Bad Request` — `code: invalid_request`
 
-#### Authorization ヘッダ関連
-| 条件 | message |
-|------|---------|
-| **Authorization ヘッダ欠落** | `"authorization header is required"` |
-| **Authorization 形式不正**（`Bearer ` プレフィックスなし）| `"authorization must start with 'Bearer <token>'"` |
-| **アクセストークン空**（`Bearer ` 後が空文字）| `"access token is required"` |
+#### `Authorization` ヘッダ関連
+| 条件 | `message` |
+|------|-----------|
+| `Authorization` ヘッダ欠落 | `"authorization header is required"` |
+| `Authorization` 形式不正（`Bearer ` プレフィックスなし） | `"authorization must start with 'Bearer <token>'"` |
+| アクセストークン空（`Bearer ` 後が空文字） | `"access token is required"` |
 
 #### リクエストボディ検証 — 列挙値
-| 条件 | message |
-|------|---------|
-| **`face_type` が無効な値** | `"face_type is invalid"` |
-| **`duration_type` が無効な値** | `"duration_type is invalid"` |
+| 条件 | `message` |
+|------|-----------|
+| `face_type` が無効な値 | `"face_type is invalid"` |
+| `duration_type` が無効な値 | `"duration_type is invalid"` |
 
 #### リクエストボディ検証 — 日時
-| 条件 | message |
-|------|---------|
-| **`start_date` フォーマット不正**（`YYYY-MM-DD` 以外） | `"start_date is invalid (expected YYYY-MM-DD)"` |
-| **`first_period_hour` 範囲外**（`0`〜`23` 以外） | `"first_period_hour must be between 0 and 23"` |
+| 条件 | `message` |
+|------|-----------|
+| `start_date` フォーマット不正（`"YYYY-MM-DD"` 以外） | `"start_date is invalid (expected YYYY-MM-DD)"` |
+| `first_period_hour` 範囲外（`0`〜`23` 以外） | `"first_period_hour must be between 0 and 23"` |
 
 #### リクエストボディ検証 — 国コード
-| 条件 | message |
-|------|---------|
-| **`requested_power` 不正**（許容値以外） | `"requested_power is invalid"` |
+| 条件 | `message` |
+|------|-----------|
+| `requested_power` 不正（許容値以外） | `"requested_power is invalid"` |
 
 ---
 
 ### `401 Unauthorized` — `code: unauthorized`
-
-| 条件 | message |
-|------|---------|
-| **未登録ユーザー** | `"unauthorized"` |
+| 条件 | `message` |
+|------|-----------|
+| アクセストークン未登録（DB にユーザーレコードが存在しない） | `"unauthorized"` |
 
 ---
 
 ### `500 Internal Server Error` — `code: repository_error`
+| 条件 | `message` |
+|------|-----------|
+| データベース障害（ユーザー検索またはゲーム作成時） | `"repository error: repository unavailable: <詳細>"` |
 
-| 条件 | message |
-|------|---------|
-| **データベース障害** | `"repository error: repository unavailable: <詳細>"` |
-
+## バリデーション詳細
+- `start_date` は `"YYYY-MM-DD"` 形式
+- `first_period_hour` は `0`〜`23`
+- `start_date + first_period_hour`（JST）が現在時刻より30分後以降であること
+  - 本項目は issue 管理中のため記述維持
 
 ## curl
 
@@ -176,5 +178,5 @@ curl -X POST '{base_path}/games' \
 curl -X POST '{base_path}/games' \
   -H 'Authorization: Bearer token-1' \
   -H 'Content-Type: application/json' \
-  -d '{"face_type":1,"duration_type":1,"start_date":"2026-04-19","first_period_hour":12,"requested_power":"France"}'
+  -d '{"face_type":1,"duration_type":1,"start_date":"2026-04-19","first_period_hour":12,"requested_power":"f"}'
 ```
