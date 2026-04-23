@@ -144,11 +144,6 @@
 |------|---------|
 | **`requested_power` 不正**（許容値以外） | `"requested_power is invalid"` |
 
-#### サービス層から返される
-| 条件 | message |
-|------|---------|
-| **その他の無効リクエスト** | サービス層が発行するメッセージ |
-
 ---
 
 ### `401 Unauthorized` — `code: unauthorized`
