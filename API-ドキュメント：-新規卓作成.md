@@ -52,6 +52,11 @@
   - 国名文字列: `"Austria" | "England" | "France" | "Germany" | "Italy" | "Russia" | "Turkey"`
 - 上記以外は `invalid_request`
 
+## バリデーション詳細
+- `start_date` は `YYYY-MM-DD` 形式
+- `first_period_hour` は `0`〜`23`
+- `start_date + first_period_hour`（JST）が現在時刻より30分後以降であること  
+
 ## リクエスト例
 
 ### 最小
@@ -110,27 +115,70 @@
 }
 ```
 
-### 代表ケース
-- `400 Bad Request`
-  - Authorization 欠落
-  - Authorization 形式不正
-  - アクセストークン空
-  - `start_date` フォーマット不正
-  - `first_period_hour` 範囲外
-  - `requested_power` 不正
-  - `code = invalid_request`
-- `401 Unauthorized`
-  - トークン無効
-  - ユーザー未特定
-  - `code = unauthorized`
-- `500 Internal Server Error`
-  - `repository_error`
-  - `internal_error`
+## 全エラーケース
 
-## バリデーション詳細
-- `start_date` は `YYYY-MM-DD` 形式
-- `first_period_hour` は `0`〜`23`
-- `start_date + first_period_hour`（JST）が現在時刻より30分後以降であること  
+### `400 Bad Request` — `code: invalid_request`
+
+#### Authorization ヘッダ関連
+| 条件 | message |
+|------|---------|
+| **Authorization ヘッダ欠落** | `"authorization header is required"` |
+| **Authorization 形式不正**（`Bearer ` プレフィックスなし）| `"authorization must start with 'Bearer <token>'"` |
+| **アクセストークン空**（`Bearer ` 後が空文字）| `"access token is required"` |
+
+#### リクエストボディ検証 — 列挙値
+| 条件 | message |
+|------|---------|
+| **`face_type` が無効な値** | `"face_type is invalid"` |
+| **`duration_type` が無効な値** | `"duration_type is invalid"` |
+
+#### リクエストボディ検証 — 日時
+| 条件 | message |
+|------|---------|
+| **`start_date` フォーマット不正**（`YYYY-MM-DD` 以外） | `"start_date is invalid (expected YYYY-MM-DD)"` |
+| **`first_period_hour` 範囲外**（`0`〜`23` 以外） | `"first_period_hour must be between 0 and 23"` |
+
+#### リクエストボディ検証 — 国コード
+| 条件 | message |
+|------|---------|
+| **`requested_power` 不正**（許容値以外） | `"requested_power is invalid"` |
+
+#### サービス層から返される
+| 条件 | message |
+|------|---------|
+| **その他の無効リクエスト** | サービス層が発行するメッセージ |
+
+---
+
+### `401 Unauthorized` — `code: unauthorized`
+
+| 条件 | message |
+|------|---------|
+| **アクセストークン無効**（DB未登録） | `"unauthorized"` |
+| **ユーザーレコード未見つかり** | `"unauthorized"` |
+
+---
+
+### `500 Internal Server Error` — `code: repository_error`
+
+| 条件 | message |
+|------|---------|
+| **ユーザー NotFound**（find_by_access_token で未検出） | `"repository error: record not found"` |
+| **重複キー**（ゲーム作成時に競合） | `"repository error: record conflict"` |
+| **データベース接続失敗** | `"repository error: repository unavailable: <詳細>"` |
+| **その他のリポジトリエラー** | リポジトリが発行するメッセージ |
+
+---
+
+### `500 Internal Server Error` — `code: internal_error`
+
+| 条件 | message |
+|------|---------|
+| **ゲーム作成後のオーナー検索失敗** | `"internal error: created game is missing an owner player"` |
+| **JST タイムゾーン構築失敗** | `"internal error: failed to build JST timezone offset"` |
+| **JST ローカル時間変換失敗** | `"internal error: failed to convert next_update from JST local time"` |
+| **その他の予期せぬエラー** | `"internal error: <詳細>"` |
+
 
 ## curl
 
