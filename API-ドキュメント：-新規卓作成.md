@@ -158,21 +158,7 @@
 
 | 条件 | message |
 |------|---------|
-| **ユーザー NotFound**（find_by_access_token で未検出） | `"repository error: record not found"` |
-| **重複キー**（ゲーム作成時に競合） | `"repository error: record conflict"` |
-| **データベース接続失敗** | `"repository error: repository unavailable: <詳細>"` |
-| **その他のリポジトリエラー** | リポジトリが発行するメッセージ |
-
----
-
-### `500 Internal Server Error` — `code: internal_error`
-
-| 条件 | message |
-|------|---------|
-| **ゲーム作成後のオーナー検索失敗** | `"internal error: created game is missing an owner player"` |
-| **JST タイムゾーン構築失敗** | `"internal error: failed to build JST timezone offset"` |
-| **JST ローカル時間変換失敗** | `"internal error: failed to convert next_update from JST local time"` |
-| **その他の予期せぬエラー** | `"internal error: <詳細>"` |
+| **データベース障害** | `"repository error: repository unavailable: <詳細>"` |
 
 
 ## curl
