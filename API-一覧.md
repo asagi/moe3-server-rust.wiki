@@ -13,7 +13,7 @@
 | `GET` | `/games/{id}` | 卓情報取得 | 参加者、現フェイズ、設定など |
 | `GET` | `/games/{id}/logs/{turn}` | 外交履歴取得 |  |
 | `GET` | `/games/{id}/result/{turn}` | 命令解決履歴取得 |  |
-| `POST` | `/games/{id}/join` | ゲームへの参加 | |
+| `POST` | `/games/{id}/players` | ゲームへの参加 | |
 | `POST` | `/games/{id}/leave` | 参加のキャンセル | ゲーム開始前のみ有効（卓主は不可） |
 
 ## ゲーム進行・命令
