@@ -13,7 +13,7 @@
 | `GET` | `/games/{id}` | 卓情報取得 | 参加者、現フェイズ、設定など |
 | `GET` | `/games/{id}/logs/{turn}` | 外交履歴取得 |  |
 | `GET` | `/games/{id}/result/{turn}` | 命令解決履歴取得 |  |
-| `POST` | `/games/{id}/players` | ゲームへの参加 | |
+| `POST` | [`/games/{id}/players`](https://github.com/asagi/moe3-server-rust/wiki/API-%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%EF%BC%9A-%E5%8D%93%E5%8F%82%E5%8A%A0) | ゲームへの参加 | |
 
 ## ゲーム進行・命令
 | メソッド | パス | 概要 | 備考 |
