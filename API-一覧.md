@@ -32,7 +32,7 @@
 | `PUT` | `/admin/games/{id}/territories` | 占領情報の登録、変更、削除 | メインフェイズのみ |
 | `PUT` | `/admin/games/{id}/progress-mode` | 進行モードを合意進行に切り替える | メインフェイズのみ |
 | `PUT` | `/admin/games/{id}/next-update-at` | 次回更新時刻を変更する | メインフェイズのみ |
-| `PUT` | `/admin/games/{id}/draw-proposal` | 和平終了フラグを変更する | メインフェイズのみ |
+| `PUT` | [`/admin/games/{id}/draw-proposal`](https://github.com/asagi/moe3-server-rust/wiki/API-%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%EF%BC%9A-%5Badmin%5D-%E5%92%8C%E5%B9%B3%E3%83%95%E3%83%A9%E3%82%B0%E5%88%B6%E5%BE%A1) | 和平終了フラグを変更する | メインフェイズのみ |
 
 ---
 
